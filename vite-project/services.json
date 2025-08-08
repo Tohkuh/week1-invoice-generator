@@ -1,0 +1,12 @@
+[
+  { "service": "Cement", "price": 5000 },
+  { "service": "Zinc", "price": 2000 },
+  { "service": "Planck", "price": 700 },
+  { "service": "Sand", "price": 1500 },
+  { "service": "Gravel", "price": 1200 },
+  { "service": "Iron Rods", "price": 3500 },
+  { "service": "Bricks", "price": 800 },
+  { "service": "Tiles", "price": 2500 },
+  { "service": "Paint", "price": 1800 },
+  { "service": "Labor", "price": 10000 }
+]

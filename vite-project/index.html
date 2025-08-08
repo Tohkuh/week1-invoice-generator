@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Invoice</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body class="bg-gray-500 text-gray-1000 p-6">
+    <!-- Input section to dynamically add new invoice items -->
+    <div
+      class="max-w-4xl mx-auto flex flex-col gap-4 bg-teal-500 p-8 shadow-md rounded mt-8"
+    >
+      <!-- User Name Input -->
+      <div class="mb-4">
+        <label for="userName" class="block text-gray-900 font-semibold mb-1"
+          >Customer Name:</label
+        >
+        <input
+          id="userName"
+          class="border p-2 rounded w-full"
+          placeholder="Enter customer name"
+        />
+      </div>
+
+      <h3 class="text-lg font-semibold mb-2">Add Item to Invoice</h3>
+
+      <div class="flex gap-4 items-center">
+        <input
+          id="itemName"
+          class="border p-2 rounded w-1/2"
+          placeholder="Service/Product name"
+          oninput="updatePriceAndTotal()"
+        />
+        <input
+          id="itemPrice"
+          class="border p-2 rounded w-1/4 bg-gray-200"
+          placeholder="Unit Price"
+          readonly
+        />
+
+        <input
+          type="number"
+          id="itemQty"
+          placeholder="Quantity"
+          class="border p-2 rounded w-1/4"
+          oninput="updatePriceAndTotal()"
+        />
+        <input
+          id="itemTotal"
+          class="border p-2 rounded w-1/4 bg-gray-200"
+          placeholder="Total"
+          readonly
+        />
+
+        <button
+          onclick="addItem()"
+          class="bg-gray-900 text-white px-4 py-2 rounded"
+        >
+          Add
+        </button>
+      </div>
+    </div>
+
+    <div class="max-w-4xl mx-auto bg-white p-8 shadow-md rounded">
+      <!-- Create a header that is seperated from the rest of the
+       body by a horizontal line.
+       This header is divided into two rows, one by the extreme left
+        and the other by the extreme right -->
+
+      <!-- This is the first row at the extreme left side of the header -->
+
+      <div class="flex justify-between items-center border-b pb-6">
+        <div>
+          <h1 class="text-4xl font-bold text-teal-600">Invoice</h1>
+          <p class="text-sm mt-2">SmartSana Technologies</p>
+          <p class="text-sm">P.O Box 20 Melen Opposite Polytech</p>
+          <p class="text-sm">Email: smartsana@gmail.com</p>
+          <p class="text-sm">Phone: (+237) 675583503</p>
+        </div>
+
+        <!-- This is the second row at the extreme right side of the header -->
+        <div class="text-right">
+          <p class="text-sm">
+            Invoice No: <strong id="invoiceNumber"></strong>
+          </p>
+          <p class="text-sm">Date: <strong id="invoiceDate"></strong></p>
+          <p class="text-sm">Due: <strong id="dueDate"></strong></p>
+        </div>
+      </div>
+
+      <!-- This is the bill to section which displays the 
+       information of the buyer i.e the person whom the 
+       invoice is addressed to -->
+
+      <div class="mt-7">
+        <h2 class="text-lg font-bold text-gray-700 mb-2">Bill To:</h2>
+        <p class="text-sm" id="displayUserName">Customer Name</p>
+        <p class="text-sm">P.O Box 200 Mbankomo</p>
+        <p class="text-sm">Email: sergetohkuh@gmail.com.com</p>
+      </div>
+
+      <!-- Here i have created an items table that displays all
+       the items that have been bought by the buyer from the sellar -->
+
+      <!-- This is the first row which is displayed. It is the head of 
+        the table and displays the title of each row -->
+      <div class="mt-8">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="bg-teal-500 text-gray-600 text-sm uppercase font-bold">
+              <th class="py-2 px-4 border-b">Item</th>
+              <th class="py-2 px-4 border-b text-right">Qty</th>
+              <th class="py-2 px-4 border-b text-right">Unit Price</th>
+              <th class="py-2 px-4 border-b text-right">Total Amt</th>
+            </tr>
+          </thead>
+
+          <!-- This is the body of the table which displays all the items
+           that have been bought by the buyer from the sellar -->
+          <tbody id="invoiceItems"></tbody>
+        </table>
+      </div>
+
+      <!-- This is another div that is flexed to the end and displays the 
+       total before tax and after tax have been deducted -->
+
+      <!-- This is the main box containing everything. 
+        It has been flexed to the end with a margin from the top of 8 -->
+      <div class="mt-8 flex justify-end">
+        <!-- This is the sub div that contains everything -->
+        <div class="w-full max-w-sm"></div>
+      </div>
+
+      <!-- Invoice Summary (Subtotal, Tax, Total) -->
+      <div id="invoiceSummary" class="mt-10 flex justify-end">
+        <div class="w-full max-w-sm">
+          <div class="flex justify-between py-2">
+            <span class="text-sm">Subtotal</span>
+            <span class="text-sm" id="subtotalValue">0</span>
+          </div>
+          <div class="flex justify-between py-2">
+            <span class="text-sm">Tax (10%)</span>
+            <span class="text-sm" id="taxValue">0</span>
+          </div>
+          <div
+            class="flex justify-between py-2 font-bold border-t border-gray-300 mt-2 pt-2"
+          >
+            <span>Total</span>
+            <span class="text-sm" id="totalValue">0</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Notes -->
+      <!-- Print Invoice Button -->
+      <div class="flex justify-center mt-10">
+        <button
+          onclick="window.print()"
+          class="bg-teal-600 hover:bg-teal-700 text-white font-bold py-2 px-6 rounded shadow"
+        >
+          Print Invoice
+        </button>
+      </div>
+
+      <div class="mt-10 text-sm text-gray-600">
+        <p>
+          <strong>Notes:</strong> SmartSana thanks you for your business.
+          Payment is due within 14 days. Please make all payments to smartsana
+          technologies <strong>ONLY</strong>
+        </p>
+      </div>
+    </div>
+
+    <script src="src/main.js"></script>
+  </body>
+</html>
